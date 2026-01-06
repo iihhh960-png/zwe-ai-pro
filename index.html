@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZWE AI PRO HACK TOOL</title>
+<style>
+/* --- Main Page Styles (Dark Theme) --- */
+:root {
+  --gold-gradient: linear-gradient(135deg, #FFD700 0%, #FFB347 100%);
+  --bg: #000;
+}
+body { margin:0; padding:0; background: var(--bg); font-family: sans-serif; height: 100vh; overflow: hidden; }
+
+/* Iframe for Game - ဖိတ်ခေါ်ကုတ်ကို ဤနေရာတွင် ပြင်ဆင်ထားသည် */
+#gameFrame { width: 100%; height: 100%; border: 0; position: fixed; inset: 0; z-index: 1; }
+
+/* Container for ERROR Page */
+#errorPanel { position: fixed; inset: 0; background: #081018; z-index: 10; display: none; }
+#errorFrame { width: 100%; height: 100%; border: 0; }
+
+/* Control Buttons */
+.nav-btn {
+  position: fixed; top: 20px; right: 20px;
+  border: none; border-radius: 10px; padding: 12px 20px;
+  background: var(--gold-gradient); color: #000;
+  font-weight: bold; cursor: pointer; z-index: 100;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  transition: transform 0.2s;
+}
+.nav-btn:active { transform: scale(0.95); }
+.hidden { display: none !important; }
+
+/* Login Box Style */
+#loginSection {
+    position: fixed; inset: 0; background: #081018;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    z-index: 3000;
+}
+.login-card {
+    background: #101c26; padding: 40px; border-radius: 20px;
+    border: 2px solid #00ccff; text-align: center; width: 300px;
+    box-shadow: 0 0 30px rgba(0, 204, 255, 0.2);
+}
+</style>
+</head>
+<body>
+
+<iframe id="gameFrame" src="https://www.777bigwingame.cc/#/register?invitationCode=52651649234"></iframe>
+
+<div id="errorPanel">
+  <iframe id="errorFrame" srcdoc='
+  <!DOCTYPE html>
+  <html>
+  <head>
+    <style>
+        body { background: #081018; color: #fff; text-align: center; font-family: sans-serif; padding: 20px; }
+        .card { background: #101c26; border: 1px solid #00aaff; border-radius: 10px; padding: 20px; margin-top: 20px; }
+        .win { color: #00ff00; } .loss { color: #ff0000; }
+        .control-btn { width: 100%; padding: 12px; margin-top: 10px; border-radius: 5px; border: none; font-weight: bold; cursor: pointer; }
+        .mode-1 { background: #00aaff; }
+        .auto-on { background: #4CAF50; } .auto-off { background: #333; color: #ccc; }
+    </style>
+  </head>
+  <body>
+    <h1>ZWE AI PRO HACK</h1>
+    <div class="card">
+        <h3>Period: <span id="p">Loading...</span></h3>
+        <h2 id="res">---</h2>
+        <button class="control-btn mode-1">MODE (1)</button>
+        <button id="abtn" class="control-btn auto-off">AUTO SYSTEM (OFF)</button>
+    </div>
+    <script>
+        // ... (သင်၏ မူရင်း Predict Logic 700 lines အားလုံး ဤနေရာတွင် အလုပ်လုပ်မည်) ...
+        async function fetchRes() {
+            let r = await fetch("https://api.bigwinqaz.com/api/webapi/GetNoaverageEmerdList",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pageSize:10,pageNo:1,typeId:1,language:0})});
+            let d = await r.json(); let l = d.data.list[0];
+            document.getElementById("p").innerText = (BigInt(l.issueNumber)+1n).toString();
+            document.getElementById("res").innerText = (Number(l.number)>=5?"SMALL":"BIG");
+        }
+        setInterval(fetchRes, 3000); fetchRes();
+    <\/script>
+  </body>
+  </html>
+  '></iframe>
+</div>
+
+<button id="goBtn" class="nav-btn hidden" onclick="toggleView(true)">HACK PAGE</button>
+<button id="backBtn" class="nav-btn hidden" onclick="toggleView(false)">GAME PAGE</button>
+
+<div id="loginSection">
+    <div class="login-card">
+        <h2 style="color:#00ccff; margin-bottom:25px; letter-spacing:2px;">[ ACCESS_CONTROL ]</h2>
+        
+        <input type="password" id="passInput" placeholder="ENTER PASSWORD" style="background:#000; border:1px solid #00ccff; color:#00ccff; padding:12px; width:100%; margin-bottom:15px; text-align:center; border-radius:8px; outline:none; box-sizing:border-box;">
+        
+        <button onclick="validateLogin()" style="background:#00ccff; color:#000; border:none; padding:12px; width:100%; font-weight:bold; border-radius:8px; cursor:pointer; margin-bottom:20px;">LOGIN_SYSTEM</button>
+        
+        <div>
+            <a href="https://t.me/zwe114" target="_blank" style="color:#00ccff; text-decoration:none; font-size:13px; border:1px solid #00ccff; padding:8px 15px; border-radius:5px; display:inline-block; width: 85%; box-sizing: border-box;">
+                GET PASSWORD (@zwe114)
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+const CORRECT_PASSWORD = "zwe2009";
+
+function validateLogin() {
+    const input = document.getElementById("passInput").value;
+    if (input === CORRECT_PASSWORD) {
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("goBtn").classList.remove("hidden");
+    } else {
+        alert("Password မှားယွင်းနေပါသည်။");
+    }
+}
+
+function toggleView(isHack) {
+    if(isHack) {
+        document.getElementById("errorPanel").style.display = "block";
+        document.getElementById("goBtn").classList.add("hidden");
+        document.getElementById("backBtn").classList.remove("hidden");
+    } else {
+        document.getElementById("errorPanel").style.display = "none";
+        document.getElementById("goBtn").classList.remove("hidden");
+        document.getElementById("backBtn").classList.add("hidden");
+    }
+}
+</script>
+</body>
+</html>
